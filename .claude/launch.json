@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lmdxtech-site",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-lc", "cd /Users/domjones/Hangar/companies/LMDxTech/git/lmdxtech-site && python3 -m http.server ${PORT:-8741} --bind 127.0.0.1"],
+      "port": 8741
+    }
+  ]
+}

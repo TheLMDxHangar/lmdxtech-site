@@ -127,30 +127,13 @@ h1, h2, h3 {
   border-bottom-color: var(--cream-ghost);
 }
 
-/* header: rainbow helmet on the left, the LMDx / Technologies lockup on the right */
+/* header: green-ring mark on the left, the 2026 wordmark (03, LMDx / TECHNOLOGIES / green rule)
+   on the right. One fixed size on every screen and scroll position — never swaps or resizes. */
 .nav__brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .nav__mark img { width: 48px; height: 48px; }
 
-/* brand lockup (header + footer): LMDx art on top, "Technologies" underneath, spread to the
-   same width. One fixed size on every screen and scroll position — never swaps or resizes. */
-.brand {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  flex-shrink: 0;
-  width: 125px;            /* = the LMDx art at 30px tall */
-}
-.brand img { width: 125px; height: 30px; }
-.brand__tech {
-  font-family: "Michroma", var(--font-body);
-  font-size: 13px;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0.108em;  /* spreads "Technologies" to the LMDx width */
-  line-height: 1;
-  color: var(--cream);
-  white-space: nowrap;
-}
+.brand { display: flex; flex-shrink: 0; }
+.brand img { width: 140px; height: 56px; }
 
 .nav__links {
   display: flex;
