@@ -129,11 +129,11 @@ h1, h2, h3 {
 
 /* header: green-ring mark on the left, the 2026 wordmark (03, LMDx / TECHNOLOGIES / green rule)
    on the right. One fixed size on every screen and scroll position — never swaps or resizes. */
-.nav__brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.nav__brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .nav__mark img { width: 48px; height: 48px; }
 
 .brand { display: flex; flex-shrink: 0; }
-.brand img { width: 140px; height: 56px; }
+.brand img { width: 74px; height: 34px; }
 
 .nav__links {
   display: flex;
@@ -191,6 +191,21 @@ h1, h2, h3 {
 }
 .adj { color: var(--gold); display: inline-block; }
 
+/* dark keyline on every hero headline line so the type never melts into the badge
+   behind it — fallback halo for browsers without paint-order on text */
+.hero__title .line__inner {
+  text-shadow: 0 3px 0 var(--black), 0 -3px 0 var(--black), 3px 0 0 var(--black),
+    -3px 0 0 var(--black), 3px 3px 0 var(--black), -3px -3px 0 var(--black),
+    3px -3px 0 var(--black), -3px 3px 0 var(--black);
+}
+@supports (paint-order: stroke fill) {
+  .hero__title .line__inner {
+    text-shadow: none;
+    -webkit-text-stroke: 14px var(--black);
+    paint-order: stroke fill;
+  }
+}
+
 .hero__sub {
   font-family: var(--font-display);
   font-weight: 600;
@@ -200,23 +215,21 @@ h1, h2, h3 {
   max-width: 46ch;
 }
 
-/* the badge peeks in from the bottom-right corner, about a quarter off-screen (on purpose) */
+/* the 2026 badge sits fully in view on the hero's right — no crop, no tilt
+   (the old peek-from-the-corner framing was built around the previous logo's helmet) */
 .hero__badge {
   position: absolute;
   z-index: 1;
-  right: -7.5%;
-  bottom: -12%;
-  width: clamp(260px, 40vw, 580px);
+  right: 5%;
+  top: 50%;
+  width: clamp(300px, 46vw, 680px);
   /* drop-shadow follows the badge's round edge (box-shadow would draw a square) */
   filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
   opacity: 0;
-  /* tipped 28° counterclockwise so the full LMDx / Technologies arc and the helmet show,
-     with "Technologies" hugging the right edge: he peeks up from the corner.
-     It settles in from a further 6° tip. */
-  transform: translateY(40px) rotate(-34deg);
+  transform: translateY(calc(-50% + 40px));
   transition: opacity 1.4s ease 0.4s, transform 1.4s var(--ease) 0.4s;
 }
-.hero.is-in .hero__badge { opacity: 1; transform: translateY(0) rotate(-28deg); }
+.hero.is-in .hero__badge { opacity: 1; transform: translateY(-50%); }
 .hero__badge img { width: 100%; height: auto; }
 
 .hero .stripe { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
@@ -559,7 +572,7 @@ a.project__card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 
   bottom: -0.2em;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(14rem, 46vw, 40rem);
+  font-size: clamp(9rem, 28vw, 25rem);
   line-height: 1;
   letter-spacing: -0.06em;
   color: rgba(232, 213, 183, 0.06);
@@ -659,7 +672,8 @@ a.project__card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 
   :root { --display: 7vw; }
   .contact__title { font-size: min(2.4rem, 10.5vw); }
   .hero { padding-top: 6rem; padding-bottom: 9rem; }
-  .hero__badge { width: 62vw; right: -12%; bottom: -8%; }
+  .hero__badge { position: static; width: 58vw; max-width: 380px; margin: 3rem auto 0; transform: translateY(40px); }
+  .hero.is-in .hero__badge { transform: translateY(0); }
   .hero__bin { font-size: 0.7rem; }
   .footer__row--meta { flex-direction: column; align-items: flex-start; }
 }
@@ -680,7 +694,9 @@ a.project__card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .line__inner { transform: none; transition: none; }
-  .hero__badge { opacity: 1; transform: rotate(-28deg); transition: none; }
+  /* hero gets .is-in from the same observer, so only the fade/slide is disabled here;
+     the transform (centering on desktop, none on phones) comes from the .is-in rules */
+  .hero__badge { opacity: 1; transition: none; }
   .vhs__osd--rec { animation: none; }
   .peek__hint, .peek__toast { transition: none; }
 }
