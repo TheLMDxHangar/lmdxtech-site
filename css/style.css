@@ -555,6 +555,12 @@ a.project__card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 
 }
 .project__more:hover { color: var(--red); border-color: var(--red); }
 
+/* App Store badge: Apple's artwork, unaltered, at least 40px tall, clear space around it */
+.project__actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.store-badge { display: inline-block; line-height: 0; padding: 4px; }
+.store-badge img { height: 44px; width: auto; }
+.store-badge:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
 /* ---------- 03 contact ---------- */
 
 .contact {
@@ -646,6 +652,7 @@ a.project__card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 
 .footer__top:hover { color: var(--gold); }
 
 .footer__badges { display: flex; gap: 0.5rem; }
+.footer__legal { flex-basis: 100%; order: 3; font-size: 0.7rem; opacity: 0.75; }
 
 /* low-key ownership badges — present, proud, not shouting */
 .owned-badge {
